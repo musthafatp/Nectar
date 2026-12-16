@@ -1,29 +1,25 @@
-name: ecommerce_with_firebase
-description: "A new Flutter project."
+name: nectar
+description: "Nectar — grocery ecommerce app powered by Supabase and BLoC."
 publish_to: 'none'
 version: 0.1.0
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'  # 👈 Slightly broader range for compatibility
+  sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  firebase_core: ^3.15.2
-  cloud_firestore: ^5.6.12
-  firebase_auth: ^5.1.0
-  firebase_storage: ^12.1.0
+  supabase_flutter: ^2.18.5
+  http: ^1.7.0
+  shared_preferences: ^2.5.6
+  image_picker: ^1.2.4
+  path_provider: ^2.1.5
   cupertino_icons: ^1.0.2
-  google_fonts: ^5.0.0
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  cached_network_image: ^3.4.1
   flutter_screenutil: ^5.9.3
-  intl_phone_field: ^3.2.0
-  permission_handler: ^12.0.1
-  location: ^8.0.1
   carousel_slider: ^5.1.1
-  iconsax_flutter: ^1.0.1
-  fluttertoast: ^9.0.0
-  google_sign_in: ^7.2.0  
-  flutter_facebook_auth: ^7.1.2
 
 dev_dependencies:
   flutter_test:
@@ -33,7 +29,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  
   assets:
     - assets/images/
-    
+    - assets/images/categories/
+    - assets/images/products/
+    - assets/images/banners/

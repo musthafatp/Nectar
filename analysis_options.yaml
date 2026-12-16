@@ -1,1 +1,16 @@
+analyzer:
+  errors:
+    # Flutter 3.50 (pre-release) flags every `package:flutter/material.dart`
+    # import as deprecated in favour of material_ui, which this app does
+    # not use yet. Keep only this code ignored; other deprecations (e.g.
+    # withOpacity) are fixed in code instead of hidden here.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 include: package:flutter_lints/flutter.yaml

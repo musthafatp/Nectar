@@ -5,18 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "ecommerce_with_firebase",
+            "name": "nectar",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "ecommerce_with_firebase (profile mode)",
+            "name": "nectar (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "ecommerce_with_firebase (release mode)",
+            "name": "nectar (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"
