@@ -27,3 +27,7 @@ flutter pub get
 # Configure Firebase for your own project (see firebase.json / firebase_options.dart)
 flutter run
 ```
+
+## License
+
+MIT - see the LICENSE file. Third-party frameworks, templates and assets retain their own licenses.
