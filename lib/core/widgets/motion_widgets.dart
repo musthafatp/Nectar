@@ -39,11 +39,11 @@ class StaggeredEntrance extends StatelessWidget {
             ..setEntry(3, 2, 0.001)
             ..translateByDouble(0.0, offsetY * inverse, 0.0, 1.0)
             ..rotateX(0.06 * inverse);
-          return Opacity(
-            opacity: value.clamp(0.0, 1.0),
-            child: Transform(
-              alignment: Alignment.center,
-              transform: transform,
+          return Transform(
+            alignment: Alignment.center,
+            transform: transform,
+            child: Opacity(
+              opacity: value.clamp(0.0, 1.0),
               child: child,
             ),
           );

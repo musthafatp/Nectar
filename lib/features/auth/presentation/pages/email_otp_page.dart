@@ -118,26 +118,35 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
       setState(() => _inlineError = null);
     }
 
-    // Handle pasted or multi-character input cleanly across boxes.
-    if (digitsOnly.length > 1) {
-      for (var i = 0; i < _otpLength; i++) {
-        if (i + index < _otpLength && i < digitsOnly.length) {
-          _digitControllers[index + i].text = digitsOnly[i];
-        }
-      }
-      final nextIndex = (index + digitsOnly.length).clamp(0, _otpLength - 1);
-      _digitFocusNodes[nextIndex].requestFocus();
-      setState(() {});
-      return;
-    }
-
     if (digitsOnly.isEmpty) {
       _digitControllers[index].clear();
       setState(() {});
       return;
     }
 
-    _digitControllers[index].text = digitsOnly;
+    // Spread pasted multi-digit OTP across boxes from the current or first box.
+    if (digitsOnly.length >= 3) {
+      final start = digitsOnly.length >= _otpLength ? 0 : index;
+      for (var i = 0; i < _otpLength; i++) {
+        if (i + start < _otpLength && i < digitsOnly.length) {
+          _digitControllers[start + i].text = digitsOnly[i];
+        }
+      }
+      final nextIndex = (start + digitsOnly.length).clamp(0, _otpLength - 1);
+      if (start + digitsOnly.length >= _otpLength) {
+        _digitFocusNodes[_otpLength - 1].unfocus();
+      } else {
+        _digitFocusNodes[nextIndex].requestFocus();
+      }
+      setState(() {});
+      return;
+    }
+
+    // If a filled box receives a new keystroke, keep only the newly typed digit.
+    final digit = digitsOnly.length == 2
+        ? digitsOnly[digitsOnly.length - 1]
+        : digitsOnly;
+    _digitControllers[index].text = digit;
     _digitControllers[index].selection = const TextSelection.collapsed(
       offset: 1,
     );
@@ -147,6 +156,29 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
       _digitFocusNodes[index].unfocus();
     }
     setState(() {});
+  }
+
+  Future<void> _pasteFromClipboard() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final raw = data?.text ?? '';
+    final digits = raw.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.length < _otpLength) {
+      if (mounted) {
+        AppSnackbar.show(
+          context,
+          'Copy a 6-digit OTP code first, then tap Paste.',
+          isError: true,
+        );
+      }
+      return;
+    }
+    for (var i = 0; i < _otpLength; i++) {
+      _digitControllers[i].text = digits[i];
+    }
+    _digitFocusNodes.last.unfocus();
+    if (mounted) {
+      setState(() => _inlineError = null);
+    }
   }
 
   void _clearDigits() {
@@ -394,6 +426,9 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
                                           enabled: !isLoading,
                                           textAlign: TextAlign.center,
                                           keyboardType: TextInputType.number,
+                                          autofillHints: const [
+                                            AutofillHints.oneTimeCode,
+                                          ],
                                           inputFormatters: [
                                             FilteringTextInputFormatter
                                                 .digitsOnly,
@@ -440,6 +475,33 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
                                     color: isExpired
                                         ? Colors.red.shade600
                                         : AppColors.mutedText,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                TextButton.icon(
+                                  onPressed:
+                                      isLoading ? null : _pasteFromClipboard,
+                                  style: TextButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    minimumSize: Size.zero,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  icon: const Icon(
+                                    Icons.content_paste_rounded,
+                                    size: 15,
+                                    color: AppColors.primary,
+                                  ),
+                                  label: const Text(
+                                    'Paste',
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.primary,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -497,6 +559,15 @@ class _EmailOtpPageState extends State<EmailOtpPage> {
                                         ),
                                       ),
                                     ),
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              "Didn't get the email? Check your Spam or Promotions folder.",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 12.5.sp,
+                                color: AppColors.mutedText,
+                              ),
                             ),
                           ],
                         ],

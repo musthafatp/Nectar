@@ -141,7 +141,7 @@ class AuthRemoteDataSource {
     } on AppFailure {
       rethrow;
     } on sb.AuthException catch (e) {
-      throw _failureForSupabaseAuth(e, isOtpContext: true);
+      throw _failureForSupabaseAuth(e, isOtpVerifyContext: true);
     } on SocketException {
       throw const AppFailure(
         'Network error. Please check your internet connection and try again.',
@@ -167,7 +167,7 @@ class AuthRemoteDataSource {
         email: email.trim(),
       );
     } on sb.AuthException catch (e) {
-      throw _failureForSupabaseAuth(e, isOtpContext: true);
+      throw _failureForSupabaseAuth(e, isOtpVerifyContext: true);
     } on SocketException {
       throw const AppFailure(
         'Network error. Please check your internet connection and try again.',
@@ -186,9 +186,10 @@ class AuthRemoteDataSource {
   /// Sends a 6-digit login OTP to an existing user (`shouldCreateUser: false`).
   /// Ensures users who don't have an account cannot log in or get auto-created.
   Future<void> requestLoginOtp({required String email}) async {
+    final trimmed = email.trim();
     try {
       await _supabase.auth.signInWithOtp(
-        email: email.trim(),
+        email: trimmed,
         shouldCreateUser: false,
       );
     } on sb.AuthException catch (e) {
@@ -203,7 +204,13 @@ class AuthRemoteDataSource {
           code: 'account_not_found',
         );
       }
-      throw _failureForSupabaseAuth(e, isOtpContext: true);
+      // If the user registered earlier via signUp but never verified their email,
+      // resend the verification OTP cleanly instead of failing.
+      if (code == 'email_not_confirmed' || msg.contains('not confirmed')) {
+        await resendEmailOtp(email: trimmed);
+        return;
+      }
+      throw _failureForSupabaseAuth(e);
     } on SocketException {
       throw const AppFailure(
         'Network error. Please check your internet connection and try again.',
@@ -410,7 +417,7 @@ class AuthRemoteDataSource {
     } on AppFailure {
       rethrow;
     } on sb.AuthException catch (e) {
-      throw _failureForSupabaseAuth(e, isOtpContext: true);
+      throw _failureForSupabaseAuth(e, isOtpVerifyContext: true);
     } on SocketException {
       throw const AppFailure(
         'Network error. Please check your internet connection and try again.',
@@ -550,14 +557,29 @@ class AuthRemoteDataSource {
 
   AppFailure _failureForSupabaseAuth(
     sb.AuthException e, {
-    bool isOtpContext = false,
+    bool isOtpVerifyContext = false,
   }) {
     final code = (e.code ?? '').toLowerCase();
     final msg = e.message.toLowerCase();
     final status = e.statusCode ?? '';
 
+    if (code == 'email_address_not_authorized' ||
+        msg.contains('not authorized')) {
+      return const AppFailure(
+        'Email delivery requires Custom SMTP in Supabase Authentication -> SMTP Settings.',
+        code: 'email_not_authorized',
+      );
+    }
+
+    if (code == 'over_email_send_rate_limit' ||
+        msg.contains('email rate limit')) {
+      return const AppFailure(
+        'Supabase email limit reached. Wait or enable Custom SMTP in Supabase SMTP Settings.',
+        code: 'over_email_send_rate_limit',
+      );
+    }
+
     if (code == 'over_request_rate_limit' ||
-        code == 'over_email_send_rate_limit' ||
         status == '429' ||
         msg.contains('rate limit') ||
         msg.contains('too many') ||
@@ -575,7 +597,7 @@ class AuthRemoteDataSource {
       );
     }
 
-    if (isOtpContext &&
+    if (isOtpVerifyContext &&
         (code == 'otp_disabled' ||
             msg.contains('invalid') ||
             msg.contains('token'))) {

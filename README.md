@@ -8,7 +8,8 @@
 
 - **Onboarding & Smart Session Routing**: Branded splash animation (`SplashPage`) that automatically routes returning authenticated users straight into the storefront (`MainShellPage`) or first-time visitors to `OnboardingPage`.
 - **Supabase Authentication (6-Digit Email OTP & Google OAuth)**:
-  - **Sign Up + 6-Digit Email OTP**: Registers accounts with `supabase.auth.signUp()`, emails a 6-digit verification code (`{{ .Token }}`), enforces verification via `EmailOtpPage` (with a 5-minute expiry countdown and 60-second resend timer), and blocks unverified email accounts from signing in.
+  - **Sign Up + 6-Digit Email OTP**: Registers accounts with `supabase.auth.signUp()`, emails a 6-digit verification code (`{{ .Token }}`), enforces verification via `EmailOtpPage` (with a 5-minute expiry countdown, 1-tap **Paste** button, and 60-second resend timer), and blocks unverified email accounts from signing in.
+  - **Login with 6-Digit Email OTP**: Existing verified users can log in passwordlessly via `signInWithOtp(shouldCreateUser: false)` from `LoginPage`; non-existent accounts are blocked with a direct **Sign Up** prompt instead of auto-creating users.
   - **Google Sign-In**: Native browser OAuth via `signInWithOAuth(OAuthProvider.google, redirectTo: 'nectar://google-auth')` returning directly to Home on success.
   - **Forgot & Reset Password**: Shows an inline *"Check your Inbox or Spam"* notice on `ForgotPasswordPage` without intermediate screens; clicking the email link (`nectar://reset-password`) deep-links straight into `ResetPasswordPage` to set a new password.
 - **Postal Code Auto-Place Lookup & City Selector**:
@@ -35,6 +36,7 @@
 - **Email Dispatch & Templates**:
   - Handled directly by **Supabase Auth** using custom **SMTP Settings** configured in **Supabase Dashboard → Authentication → SMTP Settings** (such as Gmail App Password SMTP, Brevo, SendGrid, or Resend—no separate Node.js/Nodemailer server is required).
   - **Confirm Signup Template**: Must contain **only `{{ .Token }}`** (6-digit OTP code) with no `{{ .ConfirmationURL }}` magic link.
+  - **Magic Link Template (used by Email OTP Login)**: Must also contain **only `{{ .Token }}`** with no `{{ .ConfirmationURL }}` link so `signInWithOtp()` sends a 6-digit login code.
   - **Reset Password Flow**: Uses `resetPasswordForEmail(..., redirectTo: 'nectar://reset-password')` handled on Android via the `nectar` URI scheme in `android/app/src/main/AndroidManifest.xml`.
 - **Required Supabase Dashboard URL Settings**:
   - **Authentication → URL Configuration → Redirect URLs**:
