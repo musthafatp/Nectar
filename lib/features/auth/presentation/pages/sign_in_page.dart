@@ -121,8 +121,8 @@ class _SignInPageState extends State<SignInPage> with WidgetsBindingObserver {
                                       offset: const Offset(0, 16),
                                     ),
                                     BoxShadow(
-                                      color: Colors.black
-                                          .withValues(alpha: 0.04),
+                                      color:
+                                          Colors.black.withValues(alpha: 0.04),
                                       blurRadius: 10,
                                       offset: const Offset(0, 4),
                                     ),
@@ -269,6 +269,26 @@ class _SignInPageState extends State<SignInPage> with WidgetsBindingObserver {
                                                 context,
                                               ).pushNamed(AppRoutes.login),
                                     ),
+                                    SizedBox(height: 10.h),
+                                    Center(
+                                      child: TextButton(
+                                        onPressed: isGoogleBusy
+                                            ? null
+                                            : () =>
+                                                AuthNavigation.continueAsGuest(
+                                                    context),
+                                        child: Text(
+                                          'Visit without signing in',
+                                          style: TextStyle(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.primary,
+                                            decoration:
+                                                TextDecoration.underline,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -380,71 +400,71 @@ class _HeroCanopy extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Floating3DItem(
-                          floatDistance: 5,
-                          tiltAngle: 0.08,
-                          duration: const Duration(milliseconds: 2600),
-                          child: _FloatingFruitOrb(
-                            asset: AppAssets.redApple,
-                            size: 46,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Floating3DItem(
+                            floatDistance: 5,
+                            tiltAngle: 0.08,
+                            duration: const Duration(milliseconds: 2600),
+                            child: _FloatingFruitOrb(
+                              asset: AppAssets.redApple,
+                              size: 46,
+                            ),
                           ),
-                        ),
-                        SizedBox(width: 18.w),
-                        Floating3DItem(
-                          floatDistance: 7,
-                          tiltAngle: 0.05,
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.55),
-                                width: 2,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.25),
-                                  blurRadius: 24,
-                                  offset: const Offset(0, 12),
+                          SizedBox(width: 18.w),
+                          Floating3DItem(
+                            floatDistance: 7,
+                            tiltAngle: 0.05,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(24),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.55),
+                                  width: 2,
                                 ),
-                              ],
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(22),
-                              child: Image.asset(
-                                AppAssets.appIcon,
-                                width: 78,
-                                height: 78,
-                                fit: BoxFit.cover,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.25),
+                                    blurRadius: 24,
+                                    offset: const Offset(0, 12),
+                                  ),
+                                ],
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(22),
+                                child: Image.asset(
+                                  AppAssets.appIcon,
+                                  width: 78,
+                                  height: 78,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        SizedBox(width: 18.w),
-                        Floating3DItem(
-                          floatDistance: 5,
-                          tiltAngle: -0.08,
-                          duration: const Duration(milliseconds: 3000),
-                          child: _FloatingFruitOrb(
-                            asset: AppAssets.valenciaOrange,
-                            size: 46,
+                          SizedBox(width: 18.w),
+                          Floating3DItem(
+                            floatDistance: 5,
+                            tiltAngle: -0.08,
+                            duration: const Duration(milliseconds: 3000),
+                            child: _FloatingFruitOrb(
+                              asset: AppAssets.valenciaOrange,
+                              size: 46,
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 14.h),
-                    Text(
-                      'Nectar Market',
-                      style: TextStyle(
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.white,
-                        letterSpacing: 0.3,
+                        ],
                       ),
-                    ),
-                    SizedBox(height: 3.h),
+                      SizedBox(height: 14.h),
+                      Text(
+                        'Nectar Market',
+                        style: TextStyle(
+                          fontSize: 22.sp,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          letterSpacing: 0.3,
+                        ),
+                      ),
+                      SizedBox(height: 3.h),
                       Text(
                         'Fresh produce, pantry staples & organic picks',
                         textAlign: TextAlign.center,

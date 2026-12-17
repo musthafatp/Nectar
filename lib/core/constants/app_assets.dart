@@ -4,11 +4,11 @@ abstract final class AppAssets {
   static const String carrot = 'assets/images/carrot.png';
   static const String nectar = 'assets/images/nectar.png';
   static const String nectarLogo = 'assets/images/nectar_logo.png';
-  static const String onboarding = 'assets/images/onboarding.png';
-  static const String signIn = 'assets/images/signin.png';
+  static const String onboarding = 'assets/images/onboarding.webp';
+  static const String signIn = 'assets/images/signin.webp';
   static const String google = 'assets/images/google.png';
   static const String facebook = 'assets/images/facebook.png';
-  static const String locationMap = 'assets/images/location_map.png';
+  static const String locationMap = 'assets/images/location_map.webp';
 
   static const String redApple = 'assets/images/products/red_apple.jpg';
   static const String valenciaOrange =

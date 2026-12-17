@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 
+import '../../../../app/routes.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/constants/supabase_tables.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -146,7 +147,8 @@ class AccountPage extends StatelessWidget {
           context,
           title: 'Active Promo Codes',
           icon: Icons.local_offer_outlined,
-          body: 'Use code FRESH10 at checkout for 10% off your organic grocery basket, or NECTAR20 for 20% off weekend bundles.',
+          body:
+              'Use code FRESH10 at checkout for 10% off your organic grocery basket, or NECTAR20 for 20% off weekend bundles.',
           copyText: 'FRESH10',
         );
       case 'Notifications':
@@ -154,14 +156,16 @@ class AccountPage extends StatelessWidget {
           context,
           title: 'Order & Promo Notifications',
           icon: Icons.notifications_none_outlined,
-          body: 'Real-time order updates and email verification OTP codes are active for your verified email account.',
+          body:
+              'Real-time order updates and email verification OTP codes are active for your verified email account.',
         );
       case 'Help':
         _openInfoSheet(
           context,
           title: 'Help & Support',
           icon: Icons.help_outline,
-          body: 'Need assistance with an order, delivery address, or refund? Reach Nectar Support 24/7 at support@nectarmarket.app.',
+          body:
+              'Need assistance with an order, delivery address, or refund? Reach Nectar Support 24/7 at support@nectarmarket.app.',
           copyText: 'support@nectarmarket.app',
         );
       case 'About':
@@ -182,11 +186,45 @@ class AccountPage extends StatelessWidget {
       builder: (context, state) {
         final user = state.user;
         if (user == null) {
-          return const Scaffold(
+          return Scaffold(
             backgroundColor: Colors.white,
-            body: EmptyState(
-              icon: Icons.person_outline,
-              message: 'No user logged in',
+            body: Column(
+              children: [
+                const Expanded(
+                  child: EmptyState(
+                    icon: Icons.person_outline,
+                    message:
+                        'No user logged in\nPlease login to view your account',
+                  ),
+                ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(25.w, 0, 25.w, 24.h),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 52.h < 48 ? 48 : 52.h,
+                    child: ElevatedButton(
+                      onPressed: () => Navigator.of(
+                        context,
+                      ).pushNamed(AppRoutes.signIn),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(19.r),
+                        ),
+                      ),
+                      child: Text(
+                        'Please Login',
+                        style: TextStyle(
+                          fontSize: 17.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           );
         }
@@ -481,8 +519,7 @@ class _OrdersHistorySheetState extends State<_OrdersHistorySheet> {
                             order['items'] as List<dynamic>? ?? const [];
                         final total =
                             (order['total_amount'] as num?)?.toDouble() ?? 0.0;
-                        final status =
-                            order['status']?.toString() ?? 'placed';
+                        final status = order['status']?.toString() ?? 'placed';
                         final itemSummary = rawItems
                             .whereType<Map<String, dynamic>>()
                             .map((i) => '${i['name']} ×${i['quantity']}')

@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/cached_product_image.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/motion_widgets.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../main_shell/presentation/cubit/navigation_cubit.dart';
@@ -19,6 +20,7 @@ class FavouritesPage extends StatelessWidget {
 
   void _addAllToCart(BuildContext context, List<Product> items) {
     if (items.isEmpty) return;
+    if (!AuthNavigation.ensureLoggedIn(context)) return;
     context.read<CartBloc>().add(CartItemsAdded(items));
     context.read<FavouritesBloc>().add(const FavouritesCleared());
     AppSnackbar.show(context, 'All items added to cart!');
@@ -72,64 +74,64 @@ class FavouritesPage extends StatelessWidget {
                               return StaggeredEntrance(
                                 index: index,
                                 child: ListTile(
-                                contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 25.w,
-                                  vertical: 14.h,
-                                ),
-                                leading: ClipRRect(
-                                  borderRadius: BorderRadius.circular(12.r),
-                                  child: CachedProductImage(
-                                    imageUrl: product.image,
-                                    height: 55.h,
-                                    width: 55.w,
-                                    fit: BoxFit.cover,
+                                  contentPadding: EdgeInsets.symmetric(
+                                    horizontal: 25.w,
+                                    vertical: 14.h,
                                   ),
-                                ),
-                                title: Text(
-                                  product.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16.sp,
-                                    color: AppColors.darkText,
+                                  leading: ClipRRect(
+                                    borderRadius: BorderRadius.circular(12.r),
+                                    child: CachedProductImage(
+                                      imageUrl: product.image,
+                                      height: 55.h,
+                                      width: 55.w,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
-                                ),
-                                subtitle: Padding(
-                                  padding: EdgeInsets.only(top: 4.h),
-                                  child: Text(
-                                    product.quantity,
+                                  title: Text(
+                                    product.name,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      color: AppColors.mutedText,
-                                      fontSize: 14.sp,
-                                    ),
-                                  ),
-                                ),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Text(
-                                      '\$${product.price.toStringAsFixed(2)}',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 16.sp,
-                                        color: AppColors.darkText,
-                                      ),
-                                    ),
-                                    SizedBox(width: 12.w),
-                                    const Icon(
-                                      Icons.chevron_right,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16.sp,
                                       color: AppColors.darkText,
                                     ),
-                                  ],
+                                  ),
+                                  subtitle: Padding(
+                                    padding: EdgeInsets.only(top: 4.h),
+                                    child: Text(
+                                      product.quantity,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        color: AppColors.mutedText,
+                                        fontSize: 14.sp,
+                                      ),
+                                    ),
+                                  ),
+                                  trailing: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        '\$${product.price.toStringAsFixed(2)}',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 16.sp,
+                                          color: AppColors.darkText,
+                                        ),
+                                      ),
+                                      SizedBox(width: 12.w),
+                                      const Icon(
+                                        Icons.chevron_right,
+                                        color: AppColors.darkText,
+                                      ),
+                                    ],
+                                  ),
+                                  onTap: () => Navigator.of(context).pushNamed(
+                                    AppRoutes.productDetail,
+                                    arguments: product,
+                                  ),
                                 ),
-                                onTap: () => Navigator.of(context).pushNamed(
-                                  AppRoutes.productDetail,
-                                  arguments: product,
-                                ),
-                              ),
                               );
                             },
                           ),

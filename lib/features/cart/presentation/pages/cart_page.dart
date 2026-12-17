@@ -6,6 +6,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/cached_product_image.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/motion_widgets.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../domain/entities/cart_item.dart';
 import '../bloc/cart_bloc.dart';
 import '../widgets/checkout_bottom_sheet.dart';
@@ -263,7 +264,10 @@ class _CheckoutBar extends StatelessWidget {
           ),
           onPressed: state.isCheckingOut
               ? null
-              : () => showCheckoutBottomSheet(context),
+              : () {
+                  if (!AuthNavigation.ensureLoggedIn(context)) return;
+                  showCheckoutBottomSheet(context);
+                },
           child: state.isCheckingOut
               ? const SizedBox(
                   width: 22,

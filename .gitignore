@@ -3,6 +3,13 @@ tool/*.json
 !tool/package.json
 tool/node_modules/
 
+# Android upload keystore - NEVER commit (back up the .keystore file + passwords offline)
+android/key.properties
+*.keystore
+*.jks
+**/*.keystore
+**/*.jks
+
 # Miscellaneous
 *.class
 *.log

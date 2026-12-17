@@ -14,6 +14,7 @@ import '../../../../core/widgets/motion_widgets.dart';
 import '../../../../core/widgets/product_card.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../auth/presentation/pages/select_location_page.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../catalog/domain/repositories/product_repository.dart';
@@ -236,9 +237,8 @@ class _HomeCarouselState extends State<_HomeCarousel> {
           CarouselSlider.builder(
             itemCount: AppAssets.banners.length,
             itemBuilder: (context, index, _) {
-              final caption = index < _slideCaptions.length
-                  ? _slideCaptions[index]
-                  : null;
+              final caption =
+                  index < _slideCaptions.length ? _slideCaptions[index] : null;
               return Container(
                 margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 4),
                 decoration: BoxDecoration(
@@ -391,6 +391,7 @@ class _ProductSection extends StatelessWidget {
                     context,
                   ).pushNamed(AppRoutes.productDetail, arguments: product),
                   onAdd: () {
+                    if (!AuthNavigation.ensureLoggedIn(context)) return;
                     context.read<CartBloc>().add(CartItemAdded(product));
                     AppSnackbar.show(
                       context,

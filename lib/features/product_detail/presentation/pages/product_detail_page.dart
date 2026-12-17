@@ -8,6 +8,7 @@ import '../../../../core/utils/app_snackbar.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/cached_product_image.dart';
 import '../../../../core/widgets/motion_widgets.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../favourites/presentation/bloc/favourites_bloc.dart';
@@ -251,6 +252,7 @@ class _InfoSection extends StatelessWidget {
               final isFavourite = favouritesState.isFavourite(product.id);
               return GestureDetector(
                 onTap: () {
+                  if (!AuthNavigation.ensureLoggedIn(context)) return;
                   context.read<FavouritesBloc>().add(
                         FavouriteToggled(product),
                       );
@@ -302,8 +304,7 @@ class _QuantitySection extends StatelessWidget {
           Row(
             children: [
               GestureDetector(
-                onTap: () =>
-                    bloc.add(const ProductDetailQuantityDecremented()),
+                onTap: () => bloc.add(const ProductDetailQuantityDecremented()),
                 child: const SizedBox(
                   width: 34,
                   height: 45,
@@ -342,8 +343,7 @@ class _QuantitySection extends StatelessWidget {
               ),
               SizedBox(width: 6.w),
               GestureDetector(
-                onTap: () =>
-                    bloc.add(const ProductDetailQuantityIncremented()),
+                onTap: () => bloc.add(const ProductDetailQuantityIncremented()),
                 child: const SizedBox(
                   width: 34,
                   height: 45,
@@ -563,6 +563,7 @@ class _AddToBasketBar extends StatelessWidget {
             child: AppPrimaryButton(
               text: 'Add To Basket',
               onPressed: () {
+                if (!AuthNavigation.ensureLoggedIn(context)) return;
                 context.read<CartBloc>().add(
                       CartItemAdded(product, quantity: state.quantity),
                     );

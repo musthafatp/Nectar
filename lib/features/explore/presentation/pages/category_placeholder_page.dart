@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_search_bar.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/motion_widgets.dart';
 import '../../../../core/widgets/product_card.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../catalog/data/catalog_seed.dart';
 import '../../../catalog/domain/entities/product.dart';
@@ -80,7 +81,8 @@ class _CategoryPlaceholderPageState extends State<CategoryPlaceholderPage> {
             child: Padding(
               padding: EdgeInsets.only(right: 16.w),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(14),
@@ -152,11 +154,17 @@ class _CategoryPlaceholderPageState extends State<CategoryPlaceholderPage> {
                                   index: index,
                                   child: ProductCard(
                                     product: product,
-                                    onTap: () => Navigator.of(context).pushNamed(
+                                    onTap: () =>
+                                        Navigator.of(context).pushNamed(
                                       AppRoutes.productDetail,
                                       arguments: product,
                                     ),
                                     onAdd: () {
+                                      if (!AuthNavigation.ensureLoggedIn(
+                                        context,
+                                      )) {
+                                        return;
+                                      }
                                       context
                                           .read<CartBloc>()
                                           .add(CartItemAdded(product));

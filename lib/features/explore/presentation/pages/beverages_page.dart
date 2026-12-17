@@ -9,6 +9,7 @@ import '../../../../core/widgets/app_search_bar.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/motion_widgets.dart';
 import '../../../../core/widgets/product_card.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../catalog/domain/repositories/product_repository.dart';
 import '../bloc/beverages_bloc.dart';
@@ -166,15 +167,17 @@ class _BeveragesViewState extends State<_BeveragesView> {
                     }
                     final products = state.visibleProducts.where((product) {
                       if (_filters.isEmpty) return true;
-                      final hay =
-                          '${product.name} ${product.description}'.toLowerCase();
+                      final hay = '${product.name} ${product.description}'
+                          .toLowerCase();
                       final matchesCat = _filters.categories.isEmpty ||
                           _filters.categories.any(
-                            (c) => hay.contains(c.split(' ').first.toLowerCase()),
+                            (c) =>
+                                hay.contains(c.split(' ').first.toLowerCase()),
                           );
                       final matchesBrand = _filters.brands.isEmpty ||
                           _filters.brands.any(
-                            (b) => hay.contains(b.split(' ').first.toLowerCase()),
+                            (b) =>
+                                hay.contains(b.split(' ').first.toLowerCase()),
                           );
                       return matchesCat && matchesBrand;
                     }).toList();
@@ -204,6 +207,9 @@ class _BeveragesViewState extends State<_BeveragesView> {
                               arguments: product,
                             ),
                             onAdd: () {
+                              if (!AuthNavigation.ensureLoggedIn(context)) {
+                                return;
+                              }
                               context
                                   .read<CartBloc>()
                                   .add(CartItemAdded(product));

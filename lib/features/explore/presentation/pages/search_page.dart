@@ -11,6 +11,7 @@ import '../../../../core/widgets/app_search_bar.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/motion_widgets.dart';
 import '../../../../core/widgets/product_card.dart';
+import '../../../auth/presentation/utils/auth_navigation.dart';
 import '../../../cart/presentation/bloc/cart_bloc.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../catalog/domain/repositories/product_repository.dart';
@@ -204,6 +205,11 @@ class _SearchPageState extends State<SearchPage> {
                                       arguments: product,
                                     ),
                                     onAdd: () {
+                                      if (!AuthNavigation.ensureLoggedIn(
+                                        context,
+                                      )) {
+                                        return;
+                                      }
                                       context
                                           .read<CartBloc>()
                                           .add(CartItemAdded(product));

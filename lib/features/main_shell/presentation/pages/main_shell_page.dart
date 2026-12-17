@@ -17,7 +17,7 @@ import '../cubit/navigation_cubit.dart';
 /// Uses an [IndexedStack] driven by [NavigationCubit] instead of a
 /// `TabBarView`, so tab pages keep their state and a tab switch
 /// doesn't rebuild the whole tree. Also reacts to sign-out by
-/// returning to Onboarding, and shows a badge on the Cart tab.
+/// returning to the SignIn page, and shows a badge on the Cart tab.
 ///
 /// [NavigationCubit] itself is provided at the app root (see
 /// `main.dart`) so pushed routes like product detail can switch
@@ -46,7 +46,7 @@ class _MainShellPageState extends State<MainShellPage> {
           previous.user != null && current.status == AuthStatus.unauthenticated,
       listener: (context, state) {
         Navigator.of(context).pushNamedAndRemoveUntil(
-          AppRoutes.login,
+          AppRoutes.signIn,
           (route) => false,
         );
       },
